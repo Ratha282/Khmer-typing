@@ -319,7 +319,7 @@ for(const k of['xp','time','chars','best','bstreak'])m[k]=Math.max(+o[k]||0,+S[k
 const google=()=>{if(!FIREBASE_CONFIG)return say('ការចូលដោយ Gmail មិនទាន់បានរៀបចំទេ។ សូមមើលឯកសារ SETUP-GMAIL.md');
 if(location.protocol=='file:')return say('ត្រូវដាក់ហ្គេមលើគេហទំព័រ (https) ទើបចូលដោយ Gmail បាន។');
 if(!auth)return say('មិនទាន់ភ្ជាប់បានទេ សូមពិនិត្យអ៊ីនធឺណិត រួចសាកម្ដងទៀត។');
-auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>say('⚠️ ចូលមិនបាន៖ '+e.code))};
+auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>say('⚠️ ចូលមិនបាន៖ '+(e&&(e.code||e.message)||JSON.stringify(e))+' — សូមបើកក្នុងកម្មវិធី Chrome ផ្ទាល់'))};
 const out=async()=>{await push();ready=false;clearTimeout(wait);if(auth)await auth.signOut();set('kt-who',null);location.reload()};
 V['គណនី']=v=>{v.innerHTML='<h3>គណនី</h3><div class="box"><p></p><p id="accmsg"></p><div class="row"></div></div>';const[who,msg]=v.querySelectorAll('p'),row=v.querySelector('.row');
 who.textContent=user?`👤 ${user.displayName||''} (${user.email})`:WHO?'👤 គណនី Gmail (កំពុងភ្ជាប់…)':'👤 អ្នកកំពុងលេងជាភ្ញៀវ (Guest)';msg.textContent=note;
