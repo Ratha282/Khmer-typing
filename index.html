@@ -342,4 +342,65 @@ if(u.uid!==WHO){if(!d.exists&&!get('kt:'+u.uid)&&get('kt'))set('kt:'+u.uid,get('
 if(d.exists)merge(JSON.parse(d.data().data));user=u;ready=true;note='✅ បានភ្ជាប់ វឌ្ឍនភាពរក្សាទុកលើគណនី';save();refresh()}catch(e){say('⚠️ ភ្ជាប់គណនីមិនបាន៖ '+(e.code||e.message))}})})().catch(e=>say('⚠️ ភ្ជាប់មិនបាន៖ '+(e.code||e.message)));
 if(!get('kt-seen')){set('kt-seen','1');open('គណនី')}}
 {const page=open;open=(n,...r)=>Object.hasOwn(V,n)?page(n):nativeOpen.call(window,n,...r)}
-</script></body></html>
+</script><style id="x-style">.x-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#x-goal{font-weight:700;color:var(--blue);margin:6px 0}#x-res{border:1px solid var(--line);border-radius:16px;width:360px;max-width:92vw}#x-res td{padding:2px 8px}#x-res td+td{text-align:right;font-weight:700}</style>
+<script>
+/* ===== បន្ថែមថ្មី៖ បណ្ណាល័យហ្វឹកហាត់ (កូដចាស់មិនត្រូវបានកែ) ===== */
+{const KX='kt-x'+(WHO?':'+WHO:''),X={rec:{},d:{},min:90,sec:60,gm:10,ga:90},PAGE='បណ្ណាល័យ';
+try{Object.assign(X,JSON.parse(localStorage[KX]||'{}'))}catch(e){console.warn('x load',e)}
+const put=()=>{try{localStorage[KX]=JSON.stringify(X)}catch(e){console.warn('x save',e)}},day=(d=new Date)=>d.toLocaleDateString('en-CA');
+const W1='ខ្ញុំ អ្នក គាត់ យើង គេ វា នេះ នោះ មាន មិន បាន ជា នៅ ទៅ មក'.split(' '),W2='សួស្តី អរគុណ សូម ស្រឡាញ់ មិត្តភក្តិ គ្រួសារ សាលារៀន ការងារ សៀវភៅ ម្ហូបអាហារ ទឹក ផ្ទះ ពេលវេលា ថ្ងៃនេះ ថ្ងៃស្អែក'.split(' '),
+PH=['សួស្តីពេលព្រឹក','អរគុណច្រើន','សូមទោស','រីករាយដែលបានជួប','ជួបគ្នាថ្ងៃស្អែក','សូមជួយខ្ញុំផង','មិនអីទេ','សូមអញ្ជើញមក'],
+SE=['តើអ្នកសុខសប្បាយជាទេ?','ថ្ងៃនេះអ្នកទៅណា?','ខ្ញុំកំពុងរៀនវាយអក្សរខ្មែរ។','ខ្ញុំចង់បង្កើនល្បឿនវាយអក្សររបស់ខ្ញុំ។','ការហ្វឹកហាត់ជាប្រចាំអាចជួយឲ្យយើងកាន់តែពូកែ។','ខ្ញុំទៅសាលារៀនរាល់ថ្ងៃ។','ម្តាយរបស់ខ្ញុំធ្វើម្ហូបឆ្ងាញ់ណាស់។','យើងអានសៀវភៅនៅផ្ទះ។'],
+LS=['នៅពេលព្រឹក ខ្ញុំក្រោកពីគេង ហើយរៀបចំខ្លួនទៅសាលារៀនជាមួយមិត្តភក្តិ។','ការអានសៀវភៅរាល់ថ្ងៃ ធ្វើឲ្យយើងមានចំណេះដឹងកាន់តែទូលំទូលាយ។','បើយើងចង់វាយអក្សរឲ្យលឿន យើងត្រូវហ្វឹកហាត់ដោយអត់ធ្មត់ និងយកចិត្តទុកដាក់។'],
+PA=['ប្រទេសកម្ពុជាមានប្រាសាទបុរាណជាច្រើន។ ប្រាសាទអង្គរវត្តជាមោទនភាពរបស់ប្រជាជនខ្មែរ។ រៀងរាល់ឆ្នាំ មានភ្ញៀវទេសចរមកទស្សនាយ៉ាងច្រើន។','គ្រួសាររបស់ខ្ញុំរស់នៅជនបទ។ ឪពុកខ្ញុំធ្វើស្រែ ម្តាយខ្ញុំដាំបន្លែ។ ពេលល្ងាច យើងញ៉ាំបាយជុំគ្នា ហើយនិយាយគ្នាយ៉ាងសប្បាយ។'];
+const mix=a=>[...a].sort(()=>Math.random()-.5),fill=(p,n)=>{let s='';while(s.length<n)s+=(s?' ':'')+mix(p).join(' ');return s},
+cnt=n=>{const a=[];while(a.length<n)a.push(...mix([...W1,...W2]));return a.slice(0,n).join(' ')};
+const C=(id,name,text,o={})=>({id,name,title:'★ '+name,text,limit:0,min:X.min,icon:'📝',...o}),timed=(p,s)=>()=>fill(p,s*9);
+/* គន្លឹះ: ចំណងជើង, ជំហាន, ឧទាហរណ៍, លំហាត់ */
+const TIPS=[
+['ការដាក់ម្រាមដៃឲ្យត្រឹមត្រូវ','ម្រាមនីមួយៗមានគ្រាប់របស់វា។|ប្រើមេដៃសម្រាប់ដកឃ្លា។|ចុចរួច ត្រឡប់ម្រាមមកកន្លែងដើម។','ា ស ដ ថ (ដៃឆ្វេង)','ថាស ដាក ហាល កាល'],
+['ទីតាំងជួរដើម','ដាក់ដៃឆ្វេងលើ ា ស ដ ថ។|ដាក់ដៃស្តាំលើ ្ ក ល ើ។|មើលអេក្រង់ កុំមើលដៃ។','ថ និង ហ ជាគ្រាប់ចង្អុល','ថ ហ ថ ហ ដ ក ស ល'],
+['បច្ចេកទេសផ្លាស់ទីម្រាម','ផ្លាស់តែម្រាមដែលត្រូវចុច។|ទុកកដៃឲ្យស្ងៀម។|ចុចស្រាលៗ។','ពីជួរដើមឡើងលើ រួចត្រឡប់មកវិញ','រ ត យ ប ន ម ច វ'],
+['ព្យញ្ជនៈខ្មែរ','អក្សរខ្លះត្រូវចុច Shift។|ប្រើកូនដៃម្ខាងទៀតចុច Shift។|មើលគ្រាប់ដែលភ្លឺ។','ក = គ្រាប់ធម្មតា, គ = Shift','ក ខ គ ឃ ង ច ឆ ជ ឈ ញ'],
+['ស្រៈខ្មែរ','វាយព្យញ្ជនៈមុនជានិច្ច។|បន្ទាប់មកវាយស្រៈ ទោះវាបង្ហាញនៅខាងមុខ។|ស្រៈខ្លះមានគ្រាប់តែមួយ។','ក + េ = កេ','កា កិ កី កុ កូ កេ កែ កោ'],
+['ជើងអក្សរ','វាយព្យញ្ជនៈ។|ចុចសញ្ញាជើង ្ ។|វាយអក្សរដែលជាជើង។','ស + ្ + រ = ស្រ','ស្រី ខ្មែរ ផ្កា ភ្នំ ក្មេង'],
+['សញ្ញាលើអក្សរ','វាយព្យញ្ជនៈ និងស្រៈសិន។|បន្ថែមសញ្ញានៅចុង។|ពិនិត្យ ់ ៉ ៊ ំ ះ ឲ្យច្បាស់។','ច + ា + ស + ់ = ចាស់','ចាស់ ម៉ាក់ ស៊ី ទាំង នេះ'],
+['អក្សរស្មុគស្មាញ','បំបែកពាក្យជាព្យាង្គ។|លំដាប់៖ ព្យញ្ជនៈ ជើង ស្រៈ សញ្ញា។|វាយយឺតៗរហូតស្ទាត់។','ស្រ្តី = ស ្ រ ្ ត ី','ស្រ្តី កញ្ញា សង្គ្រាម ល្ខោន'],
+['បង្កើនភាពត្រឹមត្រូវ','បន្ថយល្បឿនពេលខុសញឹកញាប់។|អានពាក្យទាំងមូលមុនវាយ។|ហាត់ពាក្យដែលខុសម្តងទៀត។','គោលដៅ ៩៥% ឡើង','សូម អរគុណ គ្រួសារ សាលារៀន'],
+['បង្កើនល្បឿន','ត្រឹមត្រូវមុន លឿនក្រោយ។|រក្សាចង្វាក់ស្មើ។|ដំឡើងគោលដៅម្តង ៥ WPM។','១ WPM = ៥ តួ Unicode ក្នុងមួយនាទី','ខ្ញុំ មាន បាន ទៅ មក នៅ ជា'],
+['កំហុសដែលកើតញឹកញាប់','កុំវាយស្រៈមុនព្យញ្ជនៈ។|កុំភ្លេចសញ្ញាជើង ្ ។|កុំច្រឡំ ដ និង ត ក្នុងជើងអក្សរ។','េ ត្រូវវាយក្រោយព្យញ្ជនៈ','មេ ទេ ក្តី ស្តាំ ផ្តល់'],
+['របៀបហាត់រាល់ថ្ងៃ','ហាត់ថ្ងៃละ ១០–១៥ នាទី។|ចាប់ផ្តើមដោយជួរដើម។|បញ្ចប់ដោយតេស្ត ៦០ វិនាទី។','តិចតែទៀងទាត់ ល្អជាងច្រើនម្តងម្កាល','ការហ្វឹកហាត់ជាប្រចាំ']];
+TIPS[11][1]=TIPS[11][1].replace('ថ្ងៃละ','មួយថ្ងៃ');
+let R=null,tab=0,tip=-1;
+const launch=c=>{R=c;go('practice',c.text(),c.title,c.limit)};
+const card=(n,c,fn)=>{const r=X.rec[c.id],b=btn('',fn||(()=>launch(c)));b.className='card'+(r?.pass?' done':'');b.innerHTML=`<b>${n}</b><em>${r?.pass?'✓':''}</em><big>${c.icon}</big><i>${r?.w?r.w+' WPM':''}</i><span></span>`;b.lastChild.textContent=c.name;return b};
+const sect=(v,name,list)=>{const done=list.filter(c=>X.rec[c.id]?.pass).length;v.insertAdjacentHTML('beforeend',`<h3>${name} (${done}/${list.length})</h3><progress value="${done}" max="${list.length}"></progress><div class="row grid"></div>`);list.forEach((c,i)=>v.lastChild.append(card(i+1,c)))};
+const pick2=(label,key,opts,v)=>{const l=document.createElement('label'),s=document.createElement('select');l.textContent=label+' ';opts.forEach(([a,t])=>s.add(new Option(t,a)));s.value=X[key];s.onchange=()=>{X[key]=+s.value;put();open(PAGE)};l.append(s);v.append(l)};
+const acc=[85,90,95,98].map(n=>[n,n+'%']),durations=[[30,'30 វិនាទី'],[60,'1 នាទី'],[120,'2 នាទី'],[300,'5 នាទី']];
+const goals=()=>[10,15,20,25,30,35,40,45,50,60,70,80,90,100].map((w,i)=>C('g'+w,`Level ${i+1}: ${w} WPM`,timed(w<25?W1:w<45?[...W1,...W2]:[...SE,...LS],X.sec),{limit:X.sec,goal:w,icon:'⚡'}));
+const tiers=()=>[['Beginner',10,W1],['Intermediate',20,[...W1,...W2]],['Advanced',35,[...PH,...W2]],['Expert',50,SE],['Master',70,LS],['Extreme',90,PA]].map(([n,w,p])=>C('s'+w,`${n} (${w} WPM)`,timed(p,60),{limit:60,goal:w,icon:'⚡'}));
+const chal=()=>[C('cmax','វាយបានច្រើនបំផុត',timed([...W1,...W2],X.sec),{limit:X.sec,icon:'🏁'}),C('cnoerr','ប្រយោគគ្មានកំហុស',()=>mix(SE).slice(0,3).join(' '),{perfect:1,icon:'📄'}),C('clong','អត្ថបទវែង',()=>PA.join(' '),{icon:'📚'}),C('cacc','Accuracy Challenge',()=>mix(SE).slice(0,4).join(' '),{min:98,icon:'🏁'}),C('c60','តេស្តល្បឿន 60 វិនាទី',timed(SE,60),{limit:60,icon:'⏱️'}),C('c100','100 Words Challenge',()=>cnt(100),{icon:'📝'}),C('cperf','Perfect Typing Challenge',()=>mix(PA)[0],{perfect:1,icon:'🏁'})];
+const chunks=(id,label,a)=>[0,1,2].map(i=>C(id+i,a.slice(i*5,i*5+5).join(' '),()=>fill(a.slice(i*5,i*5+5),60))).concat(C(id+'d','Dynamic Practice '+label,()=>fill(a,120),{icon:'🏁'}));
+const views=[
+v=>{pick2('រយៈពេល','sec',durations,v);pick2('ត្រឹមត្រូវអប្បបរមា','min',acc,v);sect(v,'គោលដៅល្បឿន WPM',goals())},
+v=>{pick2('រយៈពេល','sec',durations,v);pick2('ត្រឹមត្រូវអប្បបរមា','min',acc,v);sect(v,'កម្រិតល្បឿន',tiers());sect(v,'Challenge',chal())},
+v=>{if(tip<0){v.insertAdjacentHTML('beforeend','<h3>គន្លឹះវាយអក្សរខ្មែរ</h3><div class="row grid"></div>');TIPS.forEach((t,i)=>v.lastChild.append(card(i+1,{id:'t'+i,name:t[0],icon:'📖'},()=>{tip=i;open(PAGE)})));return}
+const[n,steps,ex,prac]=TIPS[tip];v.insertAdjacentHTML('beforeend',`<div class="box"><h3>${tip+1}. ${n}</h3><ol>${steps.split('|').map(s=>`<li>${s}</li>`).join('')}</ol><p>ឧទាហរណ៍៖ <b>${ex}</b></p><div class="row"></div></div>`);v.lastChild.lastChild.append(btn('▶ លំហាត់អនុវត្ត',()=>launch(C('t'+tip,n,()=>fill([prac],60)))),btn('← គន្លឹះទាំងអស់',()=>{tip=-1;open(PAGE)}))},
+v=>{sect(v,'Level 1: ពាក្យមូលដ្ឋាន',chunks('wa','1',W1));sect(v,'Level 2: ពាក្យប្រចាំថ្ងៃ',chunks('wb','2',W2));sect(v,'Level 3: ប្រយោគទូទៅ',SE.slice(0,5).map((s,i)=>C('wc'+i,s,()=>s,{icon:'📄'})).concat(C('wcd','Dynamic Practice 3',()=>mix(SE).slice(0,4).join(' '),{icon:'🏁'})));
+sect(v,'វគ្គបន្ថែម',[C('e1','Common Words',()=>cnt(40)),C('e2','Common Phrases',()=>mix(PH).join(' '),{icon:'💬'}),C('e3','Common Sentences',()=>mix(SE).slice(0,5).join(' '),{icon:'📄'}),C('e4','Long Sentences',()=>mix(LS).join(' '),{icon:'📚'}),C('e5','Paragraph Practice',()=>mix(PA).join(' '),{icon:'📚'})])},
+v=>{pick2('គោលដៅពេលហាត់','gm',[5,10,15,30].map(n=>[n,n+' នាទី']),v);pick2('គោលដៅត្រឹមត្រូវ','ga',acc,v);const d=X.d[day()]||{t:0,w:0,a:0,n:0};let streak=0;const q=new Date;if(!X.d[day(q)])q.setDate(q.getDate()-1);while(X.d[day(q)]){streak++;q.setDate(q.getDate()-1)}
+v.insertAdjacentHTML('beforeend',`<div class="box"><h3>ថ្ងៃនេះ</h3><p>⏱️ ${Math.floor(d.t/60)}/${X.gm} នាទី</p><progress value="${d.t}" max="${X.gm*60}"></progress><p>WPM ល្អបំផុត៖ ${d.w} | ត្រឹមត្រូវល្អបំផុត៖ ${d.a}% ${d.a>=X.ga?'✅':''}<br>ចំនួនលំហាត់៖ ${d.n} | 🔥 ជាប់គ្នា ${streak} ថ្ងៃ</p><p>${Object.keys(X.d).sort().slice(-7).map(k=>`${k}: ${Math.ceil(X.d[k].t/60)} នាទី, ${X.d[k].w} WPM`).join('<br>')}</p></div>`);v.lastChild.append(btn('▶ ហាត់ប្រចាំថ្ងៃ',()=>launch(C('daily','ហាត់ប្រចាំថ្ងៃ',timed([...W2,...SE],60),{limit:60,min:X.ga}))))}];
+V[PAGE]=v=>{v.innerHTML='<div class="x-tabs"></div>';['គោលដៅ WPM','ប្រកួតល្បឿន','គន្លឹះវាយ','ពាក្យញឹកញាប់','ហាត់ប្រចាំថ្ងៃ'].forEach((n,i)=>{const b=btn(n,()=>{tab=i;tip=-1;open(PAGE)});if(i==tab)b.className='on';v.firstChild.append(b)});views[tab](v)};
+const nb=btn(PAGE,()=>open(PAGE));nb.insertAdjacentHTML('afterbegin','<i data-lucide="library"></i>');$('nav').append(nb);window.lucide&&lucide.createIcons();
+const bar=document.createElement('p'),res=document.createElement('dialog');bar.id='x-goal';bar.hidden=true;res.id='x-res';$('stat').before(bar);document.body.append(res);
+const mine=()=>R&&$('title').textContent==R.title,wpm=(h,s)=>Math.round(h*12/Math.max(s,1));
+const show0=show;show=()=>{show0();if(bar.hidden||!R)return;const t=`🎯 ${R.goal?`គោលដៅ ${R.goal} WPM | `:''}ឥឡូវ ${wpm(hit,sec())} WPM | ចុចត្រូវ ${Math.floor(hit*100/Math.max(hit+miss,1))}% (ត្រូវការ ≥ ${R.min}%) | កំហុស ${miss}`;if(bar.textContent!=t)bar.textContent=t};
+const go0=go;go=(...a)=>{bar.hidden=!(R&&a[2]==R.title);go0(...a);show()};
+const type0=type;type=s=>{type0(s);if(run&&miss&&mine()&&R.perfect)end()};
+const end0=end;end=()=>{if(!run||!start)return end0();const s=Math.max(1,Math.min(sec(),limit||1e9)),h=hit,m=miss,a=Math.floor(h*100/Math.max(h+m,1)),full=limit?sec()>=limit-.5:P>=T.length;end0();
+const w=wpm(h,s),d=X.d[day()]||{t:0,w:0,a:0,n:0};X.d[day()]={t:d.t+s,n:d.n+1,w:Math.max(d.w,w),a:Math.max(d.a,a)};
+if(!mine()){put();return}const ok=full&&a>=R.min&&(!R.goal||w>=R.goal)&&!(R.perfect&&m),r=X.rec[R.id]||{w:0,pass:false};if(full&&a>=R.min)r.w=Math.max(r.w,w);r.pass=r.pass||ok;X.rec[R.id]=r;put();
+res.innerHTML=`<h3>${ok?'🎉 សម្រេចគោលដៅ':'មិនទាន់សម្រេច សាកម្តងទៀត'}</h3><table>${[['គោលដៅ',(R.goal?R.goal+' WPM, ':'')+'≥'+R.min+'%'],['WPM',w],['ត្រឹមត្រូវ (តាមការចុច)',a+'%'],['តួសរុប',h+m],['តួត្រូវ',h],['តួខុស',m],['ពេលវេលា',Math.round(s)+' វិនាទី'],['Personal Best',r.w+' WPM']].map(([k,x])=>`<tr><td>${k}</td><td>${x}</td></tr>`).join('')}</table><div class="row"></div>`;
+res.lastChild.append(btn('↻ ម្តងទៀត',()=>{res.close();launch(R)}),btn('បណ្ណាល័យ',()=>{res.close();open(PAGE)}));res.showModal()}}
+</script>
+</body></html>
