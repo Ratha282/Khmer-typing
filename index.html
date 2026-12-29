@@ -44,6 +44,7 @@ main:has(#play[hidden]) #inp,main:has(#play[hidden]) #msg{display:none}
 <div class="box" id="text" aria-live="polite"></div><div id="msg" class="row"></div></section>
 <section id="kbsec"><div id="tip" class="row"></div><div id="kb"></div><div id="hands"></div></section>
 </main><script src="https://cdn.jsdelivr.net/npm/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>const nativeOpen=window.open;</script>
 <script>
 let togglePause=()=>{};
 // ប្លង់ NiDA៖ [code, ធម្មតា, Shift, ម្រាមដៃ]
@@ -319,7 +320,7 @@ for(const k of['xp','time','chars','best','bstreak'])m[k]=Math.max(+o[k]||0,+S[k
 const google=()=>{if(!FIREBASE_CONFIG)return say('ការចូលដោយ Gmail មិនទាន់បានរៀបចំទេ។ សូមមើលឯកសារ SETUP-GMAIL.md');
 if(location.protocol=='file:')return say('ត្រូវដាក់ហ្គេមលើគេហទំព័រ (https) ទើបចូលដោយ Gmail បាន។');
 if(!auth)return say('មិនទាន់ភ្ជាប់បានទេ សូមពិនិត្យអ៊ីនធឺណិត រួចសាកម្ដងទៀត។');
-auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>say('⚠️ ចូលមិនបាន៖ '+(e&&(e.code||e.message)||JSON.stringify(e))+' — សូមបើកក្នុងកម្មវិធី Chrome ផ្ទាល់'))};
+auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>say('⚠️ ចូលមិនបាន៖ '+(e&&(e.code||e.message)||JSON.stringify(e))+''))};
 const out=async()=>{await push();ready=false;clearTimeout(wait);if(auth)await auth.signOut();set('kt-who',null);location.reload()};
 V['គណនី']=v=>{v.innerHTML='<h3>គណនី</h3><div class="box"><p></p><p id="accmsg"></p><div class="row"></div></div>';const[who,msg]=v.querySelectorAll('p'),row=v.querySelector('.row');
 who.textContent=user?`👤 ${user.displayName||''} (${user.email})`:WHO?'👤 គណនី Gmail (កំពុងភ្ជាប់…)':'👤 អ្នកកំពុងលេងជាភ្ញៀវ (Guest)';msg.textContent=note;
@@ -334,4 +335,5 @@ const d=await ref(u.uid).get();
 if(u.uid!==WHO){if(!d.exists&&!get('kt:'+u.uid)&&get('kt'))set('kt:'+u.uid,get('kt'));set('kt-who',u.uid);return location.reload()}
 if(d.exists)merge(JSON.parse(d.data().data));user=u;ready=true;note='✅ បានភ្ជាប់ វឌ្ឍនភាពរក្សាទុកលើគណនី';save();refresh()}catch(e){say('⚠️ ភ្ជាប់គណនីមិនបាន៖ '+(e.code||e.message))}})})().catch(e=>say('⚠️ ភ្ជាប់មិនបាន៖ '+(e.code||e.message)));
 if(!get('kt-seen')){set('kt-seen','1');open('គណនី')}}
+{const page=open;open=(n,...r)=>Object.hasOwn(V,n)?page(n):nativeOpen.call(window,n,...r)}
 </script></body></html>
