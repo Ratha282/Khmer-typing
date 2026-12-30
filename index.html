@@ -387,9 +387,12 @@ h.onclick=()=>{m.hidden=!m.hidden;h.textContent=m.hidden?'☰':'✕'};$('gate')&
 ទំព័រដើម|Home|Accueil|首页|Trang chủ|หน้าแรก
 សមិទ្ធផល|Achievements|Succès|成就|Thành tích|ความสำเร็จ
 ការកំណត់|Settings|Réglages|设置|Cài đặt|ตั้งค่า
-សំឡេង|Sound|Son|声音|Âm thanh|เสียง`.split('\n').map(r=>r.split('|'));
+សំឡេង|Sound|Son|声音|Âm thanh|เสียง
+គណនី|Account
+បណ្ណាល័យ|Library`.split('\n').map(r=>r.split('|'));
 let L2=0;const tr=()=>{const w=document.createTreeWalker(document.body,4);let n;while(n=w.nextNode()){if(n.parentElement.closest('script,style,select,#text,#kb,#hands,textarea'))continue;const o=n._km??n.nodeValue,row=D.find(r=>r[0]===o.trim());if(row){n._km=o;const v=row[L2];if(n.nodeValue!==v)n.nodeValue=v}}};
-const s=document.createElement('select');s.setAttribute('aria-label','Language');s.style.cssText='font:inherit;width:100%;margin-top:12px;padding:8px;border-radius:10px';['🌐 ខ្មែរ','🌐 English','🌐 Français','🌐 中文','🌐 Tiếng Việt','🌐 ไทย'].forEach((t,i)=>s.add(new Option(t,i)));s.onchange=()=>{L2=+s.value;tr()};document.querySelector('button[aria-label]').previousSibling.append(s);
+const s=document.createElement('select');s.setAttribute('aria-label','Language');s.style.cssText='font:inherit;width:100%;margin-top:12px;padding:8px;border-radius:10px';['🌐 ខ្មែរ','🌐 English'].forEach((t,i)=>s.add(new Option(t,i)));s.onchange=()=>{L2=+s.value;tr();try{localStorage['kt-ui']=L2}catch(e){console.warn(e)}};document.querySelector('button[aria-label]').previousSibling.append(s);
+try{L2=+(localStorage['kt-ui']=='1');s.value=L2;tr()}catch(e){console.warn(e)}
 const ob=new MutationObserver(tr);ob.observe($('view'),{childList:true,subtree:true});ob.observe(document.body,{childList:true})}
 
 {/* a physical keyboard is required: computers pass at once, touch devices after a real key press */
