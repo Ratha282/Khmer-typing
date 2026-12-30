@@ -248,7 +248,7 @@ V['ទំព័រដើម']=v=>{v.innerHTML=`<div class="box"><h3>សួស្
 V['សមិទ្ធផល']=v=>{const acc=S.hist.some(x=>x.a==100);v.innerHTML='<h3>សមិទ្ធផល</h3>'+[['មេរៀនដំបូង',count()>=1],['បញ្ចប់ ១០ មេរៀន',count()>=10],['បញ្ចប់ ២៤ មេរៀន',count()>=24],['វាយត្រូវជាប់គ្នា ៥០',S.bstreak>=50],['វាយត្រូវជាប់គ្នា ១០០',S.bstreak>=100],['ត្រឹមត្រូវ ១០០%',acc],['ល្បឿន ៦០ តួ/នាទី',S.best>=60],['ហាត់ ២០ នាទី',S.time>=1200]].map(([t,ok])=>`<div class="box row">${ico(ok?'trophy':'lock')}${t}</div>`).join('')};
 V['ការកំណត់']=v=>{v.innerHTML='<h3>ការកំណត់</h3><div class="box row">រូបរាង </div><div class="box row">ពិន្ទុអប្បបរមាដើម្បីជាប់ </div>';const t=document.createElement('select');[['','តាមប្រព័ន្ធ'],['light','ភ្លឺ'],['dark','ងងឹត']].forEach(([a,b])=>t.add(new Option(b,a)));t.value=S.theme||'';t.onchange=()=>setTheme(t.value);const m=document.createElement('select');[80,90,95].forEach(n=>m.add(new Option(n+'%',n)));m.value=S.min||90;m.onchange=()=>{S.min=+m.value;save()};v.children[1].append(t);v.children[2].append(m)};
 const mk=(n,i)=>deco(btn(n,()=>open(n)),i);
-nav.prepend(mk('ទំព័រដើម','house'));nav.append(mk('សមិទ្ធផល','trophy'),mk('ការកំណត់','settings'),saveBtn);sound();theme();
+nav.prepend(mk('ទំព័រដើម','house'));nav.append(mk('សមិទ្ធផល','trophy'),mk('ការកំណត់','settings'));saveBtn.remove();sound();theme();
 [...nav.children].find(b=>b.textContent.trim()=='គន្លឹះ')?.remove();
 {const page=V['ការកំណត់'];V['ការកំណត់']=v=>{page(v);v.children[1].append(themeBtn);const row=document.createElement('div');row.className='box row';row.append('សំឡេង ',soundBtn);v.append(row);draws()}}
 /* lesson cards */
@@ -365,7 +365,7 @@ draws()}
 open('មេរៀន');
 {const h=document.createElement('button'),m=document.createElement('div');h.textContent='☰';h.setAttribute('aria-label','ម៉ឺនុយ');h.style.cssText='position:absolute;z-index:32;top:calc(env(safe-area-inset-top,0px) + 12px);right:14px;font-size:1.6rem;background:#08356b;color:#fff;border:2px solid #fff';m.hidden=true;m.style.cssText='position:absolute;z-index:31;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 70px) 24px 20px;background:#08356b;box-shadow:0 8px 24px #0006';
 const shut=()=>{m.hidden=true;h.textContent='☰'},enter=()=>{$('splash')?.remove();shut();scrollTo(0,0)},tab=n=>[...document.querySelectorAll('#nav button')].find(b=>(b.lastChild._km??b.textContent)===n)?.click();
-[['ចាប់ផ្តើម','មេរៀន'],['ល្បែងហ្គេម','ហ្គេម'],['តេស្តល្បឿន','តេស្ត'],['វឌ្ឍនភាព','វឌ្ឍនភាព'],['សម្រាប់សាលារៀន'],['រក្សា / បញ្ចូល Checkpoint','រក្សាទុក']].forEach(([label,n])=>{const b=btn(label,()=>{enter();if(n)return tab(n);const d=document.createElement('dialog');d.style.cssText='border-radius:16px;background:var(--card);color:var(--ink);max-width:340px';d.innerHTML='<h3>សម្រាប់សាលារៀន</h3><p>គ្រូអាចឱ្យសិស្សប្រើវគ្គ និងតេស្តល្បឿន រួចបង្ហាញលទ្ធផលនៅចុងវគ្គ។</p>';d.append(btn('បិទ',()=>d.close()));d.onclose=()=>d.remove();document.body.append(d);d.showModal()});b.style.cssText='display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #ffffff33;color:#fff;padding:10px 0';m.append(b)});
+[['ចាប់ផ្តើម','មេរៀន'],['ល្បែងហ្គេម','ហ្គេម'],['តេស្តល្បឿន','តេស្ត'],['វឌ្ឍនភាព','វឌ្ឍនភាព'],['សម្រាប់សាលារៀន']].forEach(([label,n])=>{const b=btn(label,()=>{enter();if(n)return tab(n);const d=document.createElement('dialog');d.style.cssText='border-radius:16px;background:var(--card);color:var(--ink);max-width:340px';d.innerHTML='<h3>សម្រាប់សាលារៀន</h3><p>គ្រូអាចឱ្យសិស្សប្រើវគ្គ និងតេស្តល្បឿន រួចបង្ហាញលទ្ធផលនៅចុងវគ្គ។</p>';d.append(btn('បិទ',()=>d.close()));d.onclose=()=>d.remove();document.body.append(d);d.showModal()});b.style.cssText='display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid #ffffff33;color:#fff;padding:10px 0';m.append(b)});
 h.onclick=()=>{m.hidden=!m.hidden;h.textContent=m.hidden?'☰':'✕'};$('gate')&&($('gate').style.paddingRight='64px');document.body.append(m,h)}
 {const D=`មេរៀន|Lessons|Leçons|课程|Bài học|บทเรียน
 ហាត់ម្រាម|Fingers|Doigts|指法|Ngón tay|นิ้วมือ
@@ -408,6 +408,7 @@ let auth,db,user,ready=false,wait,note='';
 const say=t=>{note=t;const m=$('accmsg');if(m)m.textContent=t};
 const ref=id=>db.collection('users').doc(id);
 const push=()=>ready?ref(user.uid).set({data:JSON.stringify(S),email:user.email,updated:Date.now()}).catch(e=>say('⚠️ រក្សាទុកលើគណនីមិនបាន៖ '+e.code)):Promise.resolve();
+addEventListener('visibilitychange',()=>{if(document.hidden&&ready){clearTimeout(wait);push()}});
 const local=save;save=()=>{local();if(ready){clearTimeout(wait);wait=setTimeout(push,1500)}};
 const merge=o=>{const m={...o,...S},u=k=>[...new Set([...(o[k]||[]),...(S[k]||[])])];for(const k of['lv','open','days'])m[k]=u(k);
 for(const k of['st','bs']){m[k]={...o[k]};for(const i in S[k])m[k][i]=Math.max(+m[k][i]||0,+S[k][i]||0)}
@@ -417,8 +418,8 @@ if(location.protocol=='file:')return say('ត្រូវដាក់ហ្គ�
 if(!auth)return say('មិនទាន់ភ្ជាប់បានទេ សូមពិនិត្យអ៊ីនធឺណិត រួចសាកម្ដងទៀត។');
 auth.signInWithPopup(new firebase.auth.GoogleAuthProvider()).catch(e=>say('⚠️ ចូលមិនបាន៖ '+(e&&(e.code||e.message)||JSON.stringify(e))+''))};
 const out=async()=>{await push();ready=false;clearTimeout(wait);if(auth)await auth.signOut();set('kt-who',null);location.reload()};
-V['គណនី']=v=>{v.innerHTML='<h3>គណនី</h3><div class="box"><p></p><p id="accmsg"></p><div class="row"></div></div>';const[who,msg]=v.querySelectorAll('p'),row=v.querySelector('.row');
-who.textContent=user?`👤 ${user.displayName||''} (${user.email})`:WHO?'👤 គណនី Gmail (កំពុងភ្ជាប់…)':'👤 អ្នកកំពុងលេងជាភ្ញៀវ (Guest)';msg.textContent=note;
+V['គណនី']=v=>{v.innerHTML='<h3>គណនី</h3><div class="box"><p></p><p id="accmsg"></p><div class="row"></div><p id="autosave"></p></div>';const[who,msg]=v.querySelectorAll('p'),row=v.querySelector('.row');
+who.textContent=user?`👤 ${user.displayName||''} (${user.email})`:WHO?'👤 គណនី Gmail (កំពុងភ្ជាប់…)':'👤 អ្នកកំពុងលេងជាភ្ញៀវ (Guest)';msg.textContent=note;v.querySelector('#autosave').textContent=WHO||user?'💾 រក្សាទុកចូលគណនីដោយស្វ័យប្រវត្តិ':'💾 រក្សាទុកស្វ័យប្រវត្តិលើឧបករណ៍នេះ។ ភ្ជាប់ Gmail ដើម្បីរក្សាទុកចូលគណនី។';
 if(WHO||user)row.append(btn('ចាកចេញពីគណនី',out),btn('ទៅមេរៀន',()=>open('មេរៀន')));else{const g=btn('ចូល / បង្កើតគណនីដោយ Gmail',google);g.id='gbtn';g.className='on';const q=btn('លេងជាភ្ញៀវ (Guest)',()=>open('មេរៀន'));q.id='guest';row.append(g,q)}};
 const nb=btn('គណនី',()=>open('គណនី'));nb.insertAdjacentHTML('afterbegin','<i data-lucide="user"></i>');$('nav').insertBefore(nb,$('nav').children[1]);window.lucide&&lucide.createIcons();
 const refresh=()=>{if(!run&&$('play').hidden)open('គណនី')};
@@ -427,8 +428,8 @@ if(FIREBASE_CONFIG&&location.protocol!='file:')(async()=>{for(const n of['app','
 firebase.initializeApp(FIREBASE_CONFIG);auth=firebase.auth();db=firebase.firestore();
 auth.onAuthStateChanged(async u=>{try{if(!u){if(WHO){set('kt-who',null);location.reload()}return}
 const d=await ref(u.uid).get();
-if(u.uid!==WHO){if(!d.exists&&!get('kt:'+u.uid)&&get('kt'))set('kt:'+u.uid,get('kt'));set('kt-who',u.uid);return location.reload()}
-if(d.exists)merge(JSON.parse(d.data().data));user=u;ready=true;note='✅ បានភ្ជាប់ វឌ្ឍនភាពរក្សាទុកលើគណនី';save();refresh()}catch(e){say('⚠️ ភ្ជាប់គណនីមិនបាន៖ '+(e.code||e.message))}})})().catch(e=>say('⚠️ ភ្ជាប់មិនបាន៖ '+(e.code||e.message)));
+if(u.uid!==WHO){if(!d.exists&&!get('kt:'+u.uid)&&get('kt'))set('kt:'+u.uid,get('kt'));if(!d.exists&&!get('kt-x:'+u.uid)&&get('kt-x'))set('kt-x:'+u.uid,get('kt-x'));set('kt-who',u.uid);return location.reload()}
+if(d.exists){const o=JSON.parse(d.data().data);merge(o);window.ktMergeX?.(o.x)}user=u;ready=true;note='✅ បានភ្ជាប់ វឌ្ឍនភាពរក្សាទុកលើគណនី';save();refresh()}catch(e){say('⚠️ ភ្ជាប់គណនីមិនបាន៖ '+(e.code||e.message))}})})().catch(e=>say('⚠️ ភ្ជាប់មិនបាន៖ '+(e.code||e.message)));
 if(!get('kt-seen')){set('kt-seen','1');open('គណនី')}}
 {const page=open;open=(n,...r)=>Object.hasOwn(V,n)?page(n):nativeOpen.call(window,n,...r)}
 </script><style id="x-style">.x-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}#x-goal{font-weight:700;color:var(--blue);margin:6px 0}#x-res{border:1px solid var(--line);border-radius:16px;width:360px;max-width:92vw}#x-res td{padding:2px 8px}#x-res td+td{text-align:right;font-weight:700}</style>
@@ -436,7 +437,7 @@ if(!get('kt-seen')){set('kt-seen','1');open('គណនី')}}
 /* ===== បន្ថែមថ្មី៖ បណ្ណាល័យហ្វឹកហាត់ (កូដចាស់មិនត្រូវបានកែ) ===== */
 {const KX='kt-x'+(WHO?':'+WHO:''),X={rec:{},d:{},min:90,sec:60,gm:10,ga:90},PAGE='បណ្ណាល័យ';
 try{Object.assign(X,JSON.parse(localStorage[KX]||'{}'))}catch(e){console.warn('x load',e)}
-const put=()=>{try{localStorage[KX]=JSON.stringify(X)}catch(e){console.warn('x save',e)}},day=(d=new Date)=>d.toLocaleDateString('en-CA');
+const put=()=>{try{localStorage[KX]=JSON.stringify(X)}catch(e){console.warn('x save',e)}S.x=X;save()},day=(d=new Date)=>d.toLocaleDateString('en-CA');
 const W1='ខ្ញុំ អ្នក គាត់ យើង គេ វា នេះ នោះ មាន មិន បាន ជា នៅ ទៅ មក'.split(' '),W2='សួស្តី អរគុណ សូម ស្រឡាញ់ មិត្តភក្តិ គ្រួសារ សាលារៀន ការងារ សៀវភៅ ម្ហូបអាហារ ទឹក ផ្ទះ ពេលវេលា ថ្ងៃនេះ ថ្ងៃស្អែក'.split(' '),
 PH=['សួស្តីពេលព្រឹក','អរគុណច្រើន','សូមទោស','រីករាយដែលបានជួប','ជួបគ្នាថ្ងៃស្អែក','សូមជួយខ្ញុំផង','មិនអីទេ','សូមអញ្ជើញមក'],
 SE=['តើអ្នកសុខសប្បាយជាទេ?','ថ្ងៃនេះអ្នកទៅណា?','ខ្ញុំកំពុងរៀនវាយអក្សរខ្មែរ។','ខ្ញុំចង់បង្កើនល្បឿនវាយអក្សររបស់ខ្ញុំ។','ការហ្វឹកហាត់ជាប្រចាំអាចជួយឲ្យយើងកាន់តែពូកែ។','ខ្ញុំទៅសាលារៀនរាល់ថ្ងៃ។','ម្តាយរបស់ខ្ញុំធ្វើម្ហូបឆ្ងាញ់ណាស់។','យើងអានសៀវភៅនៅផ្ទះ។'],
@@ -445,6 +446,8 @@ PA=['ប្រទេសកម្ពុជាមានប្រាសាទបុ
 const mix=a=>[...a].sort(()=>Math.random()-.5),fill=(p,n)=>{let s='';while(s.length<n)s+=(s?' ':'')+mix(p).join(' ');return s},
 cnt=n=>{const a=[];while(a.length<n)a.push(...mix([...W1,...W2]));return a.slice(0,n).join(' ')};
 const C=(id,name,text,o={})=>({id,name,title:'★ '+name,text,limit:0,min:X.min,icon:'📝',...o}),timed=(p,s)=>()=>fill(p,s*9);
+S.x=X;window.ktMergeX=o=>{if(!o)return;for(const id in o.rec){const r=X.rec[id]||{w:0,pass:false};X.rec[id]={w:Math.max(r.w,+o.rec[id].w||0),pass:r.pass||!!o.rec[id].pass}}
+for(const k in o.d){if(!/^\d{4}-\d\d-\d\d$/.test(k))continue;const a=X.d[k]||{},b=o.d[k];X.d[k]=Object.fromEntries(['t','n','w','a'].map(f=>[f,Math.max(+a[f]||0,+b[f]||0)]))}put()};
 /* គន្លឹះ: ចំណងជើង, ជំហាន, ឧទាហរណ៍, លំហាត់ */
 const TIPS=[
 ['ការដាក់ម្រាមដៃឲ្យត្រឹមត្រូវ','ម្រាមនីមួយៗមានគ្រាប់របស់វា។|ប្រើមេដៃសម្រាប់ដកឃ្លា។|ចុចរួច ត្រឡប់ម្រាមមកកន្លែងដើម។','ា ស ដ ថ (ដៃឆ្វេង)','ថាស ដាក ហាល កាល'],
